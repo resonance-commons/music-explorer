@@ -4,7 +4,7 @@ This example composes separately installed component CLIs. No sibling checkout i
 
 ## Install the components
 
-Create a Python3.12 environment with uv, then install the components from the reviewed organization repositories (or their independently built wheels):
+Create a Python 3.12 environment with uv, then install the components from the reviewed organization repositories (or their independently built wheels):
 
 ```sh
 uv venv --python 3.12 .venv
@@ -45,8 +45,8 @@ music-explorer serve \
   --feedback ./private/generated-run/feedback.jsonl
 ```
 
-The server binds to127.0.0.1 and prints its local URL. Likes, dislikes and neutral not_now feedback are persisted privately. The explorer displays explicit snapshots; recomputing the profile/ranking is a separate, visible operation through the relevant CLIs. Samples use the official Qobuz widget only when a selected real record has an unambiguous source; generated demo signals have no remote sample.
+The server binds to 127.0.0.1 and prints its local URL. Likes, dislikes and neutral not_now feedback are persisted privately. The explorer displays explicit snapshots; recomputing the profile/ranking is a separate, visible operation through the relevant CLIs. Samples use the official Qobuz widget only when a selected real record has an unambiguous source; generated demo signals have no remote sample.
 
 ## Evidence and limits
 
-The initial local integration run completed12 real generated-signal analyses, indexed12 compatible DSP vectors and produced5 recommendations with exclusions/deduplication checked. Evaluation ran against2 scripted held-out likes. These are execution and contract checks, not a validation of human recommendation quality. Similarity/ranking values are not probabilities. The hand-designed DSP baseline is untrained; optional MTG neural weights remain separately restricted and are not needed for this path.
+The initial local integration run completed 12 real generated-signal analyses, indexed 12 compatible DSP vectors and produced 5 recommendations with exclusions/deduplication checked. Evaluation ran against 2 scripted held-out likes. These are execution and contract checks, not a validation of human recommendation quality. Similarity/ranking values are not probabilities. The hand-designed DSP baseline is untrained; optional MTG neural weights remain separately restricted and are not needed for this path.

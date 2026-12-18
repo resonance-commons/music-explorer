@@ -19,6 +19,10 @@ To display actual algorithm output, provide recording schema **1.0.0** catalog J
 
 Snapshots are validated and loaded at startup. Feedback is appended immediately, but this first release **does not retrain a profile or recompute recommendations automatically**. The profile, search and engine components own those operations; generate a new snapshot and restart the explorer. Scores are rankings, not calibrated preference probabilities. Missing features remain unknown; enabling a tempo filter excludes unknown tempos rather than inventing zero.
 
+## Complete ecosystem example
+
+The [end-to-end guide](docs/ecosystem.md) and [executable recipe](examples/end_to_end.py) compose the installed catalog, connector, pipeline, analyzer, DSP model, search, profile, engine and evaluation CLIs. Unlike the UI fixture above, that recipe runs actual signal-only analysis on twelve generated signals and computes its ranking through the recommendation engine. It requires no platform account, downloaded audio or restricted model weights. Its scripted feedback is integration evidence, not a test of human taste quality.
+
 ## Feedback and previews
 
 Select a title, recommendation card title or catalog row. The detail panel shows structured ranking reasons and **like**, **dislike** and **not_now** controls. `not_now` is neutral and must not be interpreted as a dislike. Feedback includes schema version, recording ID, server UTC timestamp and a unique idempotency key. The append-only JSONL log remains local; OS file locks serialize writers, append failures roll back the incomplete line, and writes are fsynced. An existing log with invalid records is refused. Keep this log, its `.lock` file and all personal data outside Git. The startup log limit is 64 MiB.
