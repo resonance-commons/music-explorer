@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonance Commons · Explorer</title>
+<link rel="stylesheet" href="/styles.css">
+<main>
+  <header><p class="eyebrow">RESONANCE COMMONS · EXPLORATION LOCALE</p><h1>Découvrir quoi écouter</h1><p>Des recommandations expliquées, un catalogue explorable et tes retours conservés sur cet ordinateur.</p></header>
+  <p id="status" role="status">Chargement des fichiers locaux…</p>
+  <section class="panel"><h2>Explorer la sélection</h2><div class="filters"><label for="search">Titre ou artiste<input id="search" type="search" placeholder="Rechercher…"></label><label for="genre">Genre<select id="genre"><option value="">Tous les genres</option></select></label><label for="minTempo">Tempo minimum (BPM)<input id="minTempo" type="number" min="0" placeholder="Sans filtre"></label><label for="maxTempo">Tempo maximum (BPM)<input id="maxTempo" type="number" min="0" placeholder="Sans filtre"></label></div><p id="count"></p></section>
+  <section class="panel"><h2>Recommandations</h2><p class="muted">Les scores servent au classement ; ils ne sont pas des probabilités de préférence.</p><div id="recommendations" class="cards"></div></section>
+  <section class="panel"><h2>Catalogue</h2><div class="scroll"><table><thead><tr><th>Morceau</th><th>Artiste</th><th>Genre</th><th>Tempo estimé</th><th>Disponibilité</th></tr></thead><tbody id="catalog"></tbody></table></div><p><button id="more" type="button" hidden>Afficher 100 morceaux de plus</button></p></section>
+  <section class="panel" id="details" aria-live="polite"><h2>Morceau sélectionné</h2><p>Choisis un titre pour lire les raisons de sa sélection et laisser un retour.</p></section>
+  <footer><p>Le profil et le classement sont calculés par des composants indépendants. Cette version affiche des snapshots explicites ; les retours ne recalculent pas automatiquement le classement. Aucun historique n’est envoyé à un service. Un extrait Qobuz éventuel charge uniquement le lecteur officiel lors de ta sélection.</p><p><a href="https://github.com/resonance-commons/music-explorer" target="_blank" rel="noreferrer">Code source · AGPL-3.0-or-later</a></p></footer>
+</main>
+<aside id="player" class="player" aria-label="Extrait Qobuz sélectionné" hidden><div class="player-head"><strong id="playerTitle"></strong><button id="closePlayer" type="button">Arrêter et fermer</button></div><p id="playerNote"></p><div id="playerFrame"></div></aside>
+<script src="/app.js"></script>
+</html>
